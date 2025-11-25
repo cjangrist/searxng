@@ -32,6 +32,9 @@ paging = False  # Kagi Search API currently does not support pagination
 api_key = None
 base_url = 'https://kagi.com/api/v0/search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 
 def setup(engine_settings: dict[str, t.Any]) -> bool:
     global api_key

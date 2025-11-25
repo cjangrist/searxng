@@ -36,6 +36,9 @@ paging = False
 api_key = None
 base_url = 'https://serpapi.com/search.json'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 
 def setup(engine_settings: dict[str, t.Any]) -> bool:
     global api_key
@@ -95,6 +98,20 @@ def request(query: str, params: dict[str, t.Any]) -> dict[str, t.Any]:
         'engine': 'google_ai_mode',
         'api_key': api_key,
     }
+
+    # Add language and region support
+    if params.get('language') and params['language'] != 'all':
+        lang = params['language']
+        # Extract 2-character language code
+        lang_code = lang.split('-')[0] if '-' in lang else lang
+        query_params['hl'] = lang_code
+
+    if params.get('searxng_locale') and params['searxng_locale'] != 'all':
+        locale = params['searxng_locale']
+        # Extract country code from locale (e.g., 'en-US' -> 'us')
+        if '-' in locale:
+            country_code = locale.split('-')[1].lower()
+            query_params['gl'] = country_code
 
     params['url'] = base_url + '?' + urlencode(query_params)
     params['method'] = 'GET'

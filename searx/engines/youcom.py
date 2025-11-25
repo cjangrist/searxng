@@ -31,6 +31,9 @@ paging = False
 api_key = None
 base_url = 'https://api.you.com/v1/search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Maximum results per section (web/news)
 youcom_count = 10
 # Include news results
@@ -69,6 +72,14 @@ def request(query: str, params: dict[str, t.Any]) -> dict[str, t.Any]:
         }
         if time_range in time_range_map:
             query_params['freshness'] = time_range_map[time_range]
+
+    # Add country/region support
+    if params.get('searxng_locale') and params['searxng_locale'] != 'all':
+        locale = params['searxng_locale']
+        # Extract country code from locale (e.g., 'en-US' -> 'US')
+        if '-' in locale:
+            country_code = locale.split('-')[1].upper()
+            query_params['country'] = country_code
 
     # Build URL with query params directly (SearXNG pattern)
     params['url'] = f'{base_url}?{urlencode(query_params)}'

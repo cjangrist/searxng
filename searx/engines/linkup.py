@@ -32,6 +32,9 @@ paging = False
 api_key = None
 base_url = 'https://api.linkup.so/v1/search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Search depth: 'standard' (1 credit, faster) or 'deep' (10 credits, more comprehensive)
 linkup_depth = 'standard'
 # Output type: 'searchResults' for just results, 'sourcedAnswer' for AI answer + sources

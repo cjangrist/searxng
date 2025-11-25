@@ -27,6 +27,9 @@ paging = False
 api_key = None
 base_url = 'https://api.websearchapi.ai/ai-search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Whether to include full page content (slower but more useful for LLM)
 websearchapi_include_content = False
 websearchapi_max_results = 10

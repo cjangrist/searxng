@@ -1,0 +1,140 @@
+# SearXNG Settings Template - New Engines Configuration
+# Copy this file to your settings directory and fill in your API keys
+# Use this with: docker run -v /path/to/settings.yml:/etc/searxng/settings.yml:ro ...
+
+use_default_settings: true
+
+server:
+  secret_key: "CHANGE_THIS_TO_A_RANDOM_STRING"
+
+search:
+  formats:
+    - html
+    - json
+
+engines:
+  # GitHub - No API key required
+  - name: github
+    engine: github
+    shortcut: gh
+    timeout: 10.0
+    disabled: false
+
+  # grep.app - No API key required
+  - name: grepapp
+    engine: grepapp
+    shortcut: grep
+    timeout: 10.0
+    disabled: false
+
+  # Context7 - Official docs search (no API key required)
+  - name: context7
+    engine: context7
+    shortcut: c7
+    timeout: 10.0
+    disabled: false
+
+  # DeepWiki - AI docs for GitHub repos (no API key required)
+  - name: deepwiki
+    engine: deepwiki
+    shortcut: dw
+    timeout: 60.0
+    disabled: false
+
+  # Exa - AI-powered semantic search
+  - name: exa
+    engine: exa
+    api_key: "YOUR_EXA_API_KEY"
+    shortcut: exa
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Tavily - AI search for LLMs/RAG
+  - name: tavily
+    engine: tavily
+    api_key: "YOUR_TAVILY_API_KEY"
+    shortcut: tav
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Firecrawl - Web scraping/crawling API
+  - name: firecrawl
+    engine: firecrawl
+    api_key: "YOUR_FIRECRAWL_API_KEY"
+    shortcut: fc
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # SerpAPI - Google search results API
+  - name: serpapi
+    engine: serpapi
+    api_key: "YOUR_SERPAPI_API_KEY"
+    shortcut: serp
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Google AI Mode (via SerpAPI)
+  - name: googleaimode
+    engine: googleaimode
+    api_key: "YOUR_SERPAPI_API_KEY"
+    shortcut: gaim
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Serper - Google search results API (alternative)
+  - name: serper
+    engine: serper
+    api_key: "YOUR_SERPER_API_KEY"
+    shortcut: spr
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Brave Search API (official API)
+  - name: braveapi
+    engine: brave_search_api
+    api_key: "YOUR_BRAVE_API_KEY"
+    shortcut: bapi
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Kagi Search
+  - name: kagi
+    engine: kagi_search
+    api_key: "YOUR_KAGI_API_KEY"
+    shortcut: kg
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Linkup Search
+  - name: linkup
+    engine: linkup
+    api_key: "YOUR_LINKUP_API_KEY"
+    shortcut: lu
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # You.com Search
+  - name: youcom
+    engine: youcom
+    api_key: "YOUR_YOUCOM_API_KEY"
+    shortcut: you
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # Perplexity Sonar API
+  - name: perplexity
+    engine: perplexity
+    api_key: "YOUR_PERPLEXITY_API_KEY"
+    perplexity_model: "sonar"
+    perplexity_recency_filter: ""
+    shortcut: pplx
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
+
+  # WebSearchAPI.ai
+  - name: websearchapi
+    engine: websearchapi
+    api_key: "YOUR_WEBSEARCHAPI_API_KEY"
+    shortcut: wsa
+    timeout: 10.0
+    disabled: true  # Enable after adding API key

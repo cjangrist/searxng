@@ -29,6 +29,9 @@ paging = False
 api_key = None
 base_url = 'https://api.perplexity.ai/chat/completions'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Model options: sonar, sonar-pro, sonar-reasoning
 perplexity_model = 'sonar'
 # Search recency filter: month, week, day, hour (or None for all time)

@@ -30,6 +30,9 @@ about = {
 categories = ['general', 'web', 'extract', 'crawl', 'map']
 paging = True
 api_key = None
+
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
 base_urls = {
     'search': 'https://api.tavily.com/search',
     'extract': 'https://api.tavily.com/extract',

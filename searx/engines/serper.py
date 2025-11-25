@@ -32,6 +32,9 @@ paging = True
 api_key = None
 base_url = 'https://google.serper.dev/search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Search type endpoints
 SEARCH_TYPES = {
     'web': 'https://google.serper.dev/search',
@@ -90,13 +93,22 @@ def request(query: str, params: dict[str, t.Any]) -> dict[str, t.Any]:
     if params.get('safesearch', 0) > 0:
         payload['safe'] = 'active'
 
-    # Add location if specified
-    if params.get('location'):
-        payload['gl'] = params['location']
+    # Add language and region support
+    if params.get('language') and params['language'] != 'all':
+        lang = params['language']
+        # Extract 2-character language code
+        lang_code = lang.split('-')[0] if '-' in lang else lang
+        payload['hl'] = lang_code
 
-    # Add language if specified
-    if params.get('language'):
-        payload['hl'] = params['language']
+    if params.get('searxng_locale') and params['searxng_locale'] != 'all':
+        locale = params['searxng_locale']
+        # Extract country code from locale (e.g., 'en-US' -> 'us')
+        if '-' in locale:
+            country_code = locale.split('-')[1].lower()
+            payload['gl'] = country_code
+    elif params.get('location'):
+        # Fallback to location if specified
+        payload['gl'] = params['location']
 
     # Add time range filter (for web, news, and videos)
     if search_type in ['web', 'news', 'videos'] and params.get('time_range', 'all') != 'all':

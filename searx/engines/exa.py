@@ -31,6 +31,9 @@ paging = True
 api_key = None
 base_url = 'https://api.exa.ai/search'
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 
 def setup(engine_settings: dict[str, t.Any]) -> bool:
     global api_key

@@ -36,6 +36,9 @@ base_url = 'https://serpapi.com/search.json'
 search_engine = 'google'  # Default search engine
 fetch_ai_overview = True  # Fetch Google AI Overview when available
 
+# Send Accept-Language header to help with language preferences
+send_accept_language_header = True
+
 # Supported search engines from SerpAPI documentation
 SUPPORTED_ENGINES = [
     'google',
@@ -157,6 +160,20 @@ def request(query: str, params: dict[str, t.Any]) -> dict[str, t.Any]:
         query_params['safe'] = 'active'
     else:
         query_params['safe'] = 'off'
+
+    # Add language and region support
+    if params.get('language') and params['language'] != 'all':
+        lang = params['language']
+        # Extract 2-character language code
+        lang_code = lang.split('-')[0] if '-' in lang else lang
+        query_params['hl'] = lang_code
+
+    if params.get('searxng_locale') and params['searxng_locale'] != 'all':
+        locale = params['searxng_locale']
+        # Extract country code from locale (e.g., 'en-US' -> 'us')
+        if '-' in locale:
+            country_code = locale.split('-')[1].lower()
+            query_params['gl'] = country_code
 
     # Add time range filter for Google
     if search_engine == 'google' and params.get('time_range', 'all') != 'all':
