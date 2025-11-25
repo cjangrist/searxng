@@ -138,3 +138,11 @@ engines:
     shortcut: wsa
     timeout: 10.0
     disabled: true  # Enable after adding API key
+
+  # Jina AI Search - LLM-friendly web search
+  - name: jina
+    engine: jina
+    api_key: "YOUR_JINA_API_KEY"
+    shortcut: jina
+    timeout: 10.0
+    disabled: true  # Enable after adding API key
